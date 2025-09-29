@@ -1,0 +1,51 @@
+﻿@model List<Autobuski_Prevoznik.Models.Polazak>
+@{
+    ViewBag.Title = "Početna - Putnik";
+}
+
+<h2>Dobrodošli, @(((Autobuski_Prevoznik.Models.Putnik)Session["putnik"]).Ime)!</h2>
+
+
+<div style="color:green">@TempData["Message"]</div>
+
+<h3>Lista dostupnih polazaka</h3>
+<table border="1" cellpadding="5">
+    <tr style="background-color:lightgray">
+        <th>ID</th>
+        <th>Polazak</th>
+        <th>Dolazak</th>
+        <th>Mesto polaska</th>
+        <th>Mesto dolaska</th>
+        <th>Slobodna mesta</th>
+        <th>Akcija</th>
+    </tr>
+    @foreach (var p in Model)
+    {
+        <tr>
+            <td>@p.Id</td>
+            <td>@p.DatumVremePolaska.ToString("dd/MM/yyyy HH:mm")</td>
+            <td>@p.OcekivanoDatumVremeDolaska.ToString("dd/MM/yyyy HH:mm")</td>
+            <td>@p.MestoPolaska</td>
+            <td>@p.MestoDolaska</td>
+            <td>@p.BrojMesta</td>
+            <td>
+                @if (p.BrojMesta > 0)
+                {
+                    @Html.ActionLink("Rezerviši", "Rezervisi", "Putnik", new { polazakId = p.Id }, null)
+                }
+                else
+                {
+                    <span style="color:red">Nema mesta</span>
+                }
+            </td>
+        </tr>
+    }
+</table>
+
+<br />
+
+<p>
+    @Html.ActionLink("Sve rezervacije", "SveRezervacije", "Putnik")
+    |
+    @Html.ActionLink("Odjava", "Logout", "Authentication")
+</p>

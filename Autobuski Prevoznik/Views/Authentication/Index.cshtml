@@ -1,0 +1,30 @@
+﻿@{
+    ViewBag.Title = "Login";
+}
+
+<h2>Login</h2>
+
+<div style="color:red">@ViewBag.Message</div>
+
+<form action="~/Authentication/Login" method="post">
+    <table>
+        <tr>
+            <td>Korisničko ime:</td>
+            <td><input type="text" name="korisnickoIme" required /></td>
+        </tr>
+        <tr>
+            <td>Šifra:</td>
+            <td><input type="password" name="sifra" required /></td>
+        </tr>
+        <tr>
+            <td colspan="2">
+                <input type="submit" value="Prijava" />
+            </td>
+        </tr>
+    </table>
+</form>
+
+<br />
+
+<!-- Registracija je dostupna samo putnicima -->
+<a href="~/Authentication/Register">Registruj se kao putnik</a>

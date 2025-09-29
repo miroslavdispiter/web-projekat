@@ -1,0 +1,48 @@
+﻿@model List<Autobuski_Prevoznik.Models.Rezervacija>
+
+@{
+    ViewBag.Title = "Sve rezervacije";
+}
+
+<h2>Sve rezervacije</h2>
+
+<div style="color:red">@TempData["Message"]</div>
+
+<table border="1" cellpadding="5">
+    <tr style="background-color:lightgray">
+        <th>ID Rezervacije</th>
+        <th>Polazak</th>
+        <th>Dolazak</th>
+        <th>Mesto polaska</th>
+        <th>Mesto dolaska</th>
+        <th>Status</th>
+        <th>Akcija</th>
+    </tr>
+    @foreach (var r in Model)
+    {
+        <tr>
+            <td>@r.Id</td>
+            <td>@r.Polazak.DatumVremePolaska.ToString("dd/MM/yyyy HH:mm")</td>
+            <td>@r.Polazak.OcekivanoDatumVremeDolaska.ToString("dd/MM/yyyy HH:mm")</td>
+            <td>@r.Polazak.MestoPolaska</td>
+            <td>@r.Polazak.MestoDolaska</td>
+            <td>
+                Status: @r.Status , Razlika u satima: @(r.Polazak.DatumVremePolaska - DateTime.Now).TotalHours
+            </td>
+            <td>
+                @if (r.Status == "Aktivna" && (r.Polazak.DatumVremePolaska - DateTime.Now).TotalHours >= 24)
+                {
+                    @Html.ActionLink("Otkaži", "OtkaziRezervaciju", "Putnik", new { rezervacijaId = r.Id }, null)
+                }
+                else
+                {
+                    <span>Otkaži (nedostupno)</span>
+                }
+            </td>
+        </tr>
+    }
+</table>
+
+<p>
+    @Html.ActionLink("Nazad na polaske", "Index", "Putnik")
+</p>
