@@ -88,11 +88,6 @@
     </Reference>
   </ItemGroup>
   <ItemGroup>
-    <Content Include="App_Data\administratori.txt" />
-    <Content Include="App_Data\polasci.txt" />
-    <Content Include="App_Data\putnici.txt" />
-    <Content Include="App_Data\rezervacije.txt" />
-    <Content Include="App_Data\sluzbenici.txt" />
     <Content Include="Content\Site.css" />
     <Content Include="Global.asax" />
     <Content Include="Web.config" />
@@ -117,6 +112,11 @@
   </ItemGroup>
   <ItemGroup>
     <Content Include="Views\web.config" />
+    <Content Include="App_Data\administratori.csv" />
+    <Content Include="App_Data\polasci.csv" />
+    <Content Include="App_Data\putnici.csv" />
+    <Content Include="App_Data\rezervacije.csv" />
+    <Content Include="App_Data\sluzbenici.csv" />
     <None Include="packages.config" />
     <Content Include="Views\_ViewStart.cshtml" />
     <Content Include="Views\Shared\_Layout.cshtml" />
@@ -126,6 +126,8 @@
     <Content Include="Views\Sluzbenik\Index.cshtml" />
     <Content Include="Views\Administrator\Index.cshtml" />
     <Content Include="Views\Putnik\SveRezervacije.cshtml" />
+    <Content Include="Views\Sluzbenik\RezervacijeZaPolazak.cshtml" />
+    <Content Include="Views\Sluzbenik\KreirajPolazak.cshtml" />
     <None Include="Web.Debug.config">
       <DependentUpon>Web.config</DependentUpon>
     </None>

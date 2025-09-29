@@ -47,12 +47,12 @@ namespace Autobuski_Prevoznik.Controllers
             putnik.ListaRezervacija.Add(novaRez);
 
             polazak.BrojMesta--;
-            Data.SavePolasci(polasci, "~/App_Data/polasci.txt");
+            Data.SavePolasci(polasci, "~/App_Data/polasci.csv");
 
             HttpContext.Application["polasci"] = polasci;
             HttpContext.Application["rezervacije"] = rezervacije;
 
-            Data.SaveRezervacija(novaRez, "~/App_Data/rezervacije.txt");
+            Data.SaveRezervacija(novaRez, "~/App_Data/rezervacije.csv");
 
             TempData["Message"] = "Uspešno ste rezervisali mesto.";
             return RedirectToAction("Index");
@@ -90,9 +90,9 @@ namespace Autobuski_Prevoznik.Controllers
                 rezervacija.Status = "Otkazana";
                 rezervacija.Polazak.BrojMesta++;
 
-                Data.SavePolasci(polasci, "~/App_Data/polasci.txt");
+                Data.SavePolasci(polasci, "~/App_Data/polasci.csv");
 
-                Data.SaveAllRezervacije(rezervacije, "~/App_Data/rezervacije.txt");
+                Data.SaveAllRezervacije(rezervacije, "~/App_Data/rezervacije.csv");
 
                 HttpContext.Application["rezervacije"] = rezervacije;
                 HttpContext.Application["polasci"] = polasci;

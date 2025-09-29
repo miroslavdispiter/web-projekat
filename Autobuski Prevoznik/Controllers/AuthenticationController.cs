@@ -45,7 +45,7 @@ namespace Autobuski_Prevoznik.Controllers
             Putnik registrovanPutnik = new Putnik(korisnickoIme, sifra, jmbg, ime, prezime, DateTime.ParseExact(datumRodjenja, "dd/MM/yyyy", null), email, brojPasosa);
             
             putnici.Add(registrovanPutnik);
-            Data.SavePutnik(registrovanPutnik, "~/App_Data/putnici.txt");
+            Data.SavePutnik(registrovanPutnik, "~/App_Data/putnici.csv");
             HttpContext.Application["putnici"] = putnici;
 
             Session["putnik"] = registrovanPutnik;
@@ -73,14 +73,14 @@ namespace Autobuski_Prevoznik.Controllers
             if (sluzbenik != null)
             {
                 Session["sluzbenik"] = sluzbenik;
-                return RedirectToAction("Index");
+                return RedirectToAction("Index", "Sluzbenik");
             }
 
             var admin = administratori.FirstOrDefault(a => a.KorisnickoIme == korisnickoIme && a.Sifra == sifra);
             if (admin != null)
             {
                 Session["admin"] = admin;
-                return RedirectToAction("Index");
+                return RedirectToAction("Index", "Administrator");
             }
 
             ViewBag.Message = "Pogresno korisnicko ime ili sifra.";

@@ -1,7 +1,30 @@
-﻿
-@{
-    ViewBag.Title = "Index";
-}
+﻿@model List<Autobuski_Prevoznik.Models.Polazak>
 
-<h2>Index</h2>
+<h2>Pregled polazaka</h2>
 
+<table border="1">
+    <tr>
+        <th>ID</th>
+        <th>Polazak</th>
+        <th>Dolazak</th>
+        <th>Mesta</th>
+        <th>Akcija</th>
+    </tr>
+    @foreach (var p in Model)
+    {
+        <tr>
+            <td>@p.Id</td>
+            <td>@p.DatumVremePolaska.ToString("dd/MM/yyyy HH:mm")</td>
+            <td>@p.OcekivanoDatumVremeDolaska.ToString("dd/MM/yyyy HH:mm")</td>
+            <td>@p.BrojMesta</td>
+            <td>@Html.ActionLink("Pregledaj rezervacije", "RezervacijeZaPolazak", "Sluzbenik", new { polazakId = p.Id }, null)</td>
+            <td>
+                @Html.ActionLink("Pregledaj rezervacije", "RezervacijeZaPolazak", new { polazakId = p.Id })
+                |
+                @Html.ActionLink("Obriši", "ObrisiPolazak", new { polazakId = p.Id }, new { onclick = "return confirm('Da li ste sigurni?')" })
+            </td>
+        </tr>
+    }
+</table>
+
+<p>@Html.ActionLink("Kreiraj polazak", "KreirajPolazak", "Sluzbenik")</p>

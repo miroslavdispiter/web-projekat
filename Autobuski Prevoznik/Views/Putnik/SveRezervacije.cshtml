@@ -27,9 +27,6 @@
             <td>@r.Polazak.MestoPolaska</td>
             <td>@r.Polazak.MestoDolaska</td>
             <td>
-                Status: @r.Status , Razlika u satima: @(r.Polazak.DatumVremePolaska - DateTime.Now).TotalHours
-            </td>
-            <td>
                 @if (r.Status == "Aktivna" && (r.Polazak.DatumVremePolaska - DateTime.Now).TotalHours >= 24)
                 {
                     @Html.ActionLink("Otkaži", "OtkaziRezervaciju", "Putnik", new { rezervacijaId = r.Id }, null)

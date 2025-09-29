@@ -1,0 +1,27 @@
+﻿@model List<Autobuski_Prevoznik.Models.Rezervacija>
+
+<h2>Aktivne rezervacije za polazak @ViewBag.PolazakId</h2>
+
+<table border="1">
+    <tr>
+        <th>ID</th>
+        <th>Putnik</th>
+        <th>Email</th>
+        <th>Mesto polaska</th>
+        <th>Mesto dolaska</th>
+        <th>Status</th>
+    </tr>
+    @foreach (var r in Model)
+    {
+        <tr>
+            <td>@r.Id</td>
+            <td>@r.Putnik.Ime @r.Putnik.Prezime</td>
+            <td>@r.Putnik.Email</td>
+            <td>@r.Polazak.MestoPolaska</td>
+            <td>@r.Polazak.MestoDolaska</td>
+            <td>@r.Status</td>
+        </tr>
+    }
+</table>
+
+<p>@Html.ActionLink("Nazad na polaske", "Index", "Sluzbenik")</p>
