@@ -128,6 +128,8 @@
     <Content Include="Views\Putnik\SveRezervacije.cshtml" />
     <Content Include="Views\Sluzbenik\RezervacijeZaPolazak.cshtml" />
     <Content Include="Views\Sluzbenik\KreirajPolazak.cshtml" />
+    <Content Include="Views\Administrator\KreirajSluzbenika.cshtml" />
+    <Content Include="Views\Administrator\AzurirajSluzbenika.cshtml" />
     <None Include="Web.Debug.config">
       <DependentUpon>Web.config</DependentUpon>
     </None>

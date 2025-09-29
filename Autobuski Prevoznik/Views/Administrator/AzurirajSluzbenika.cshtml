@@ -1,0 +1,18 @@
+﻿@model Autobuski_Prevoznik.Models.Sluzbenik
+
+<h2>Ažuriranje službenika</h2>
+<div style="color:red">@ViewBag.Message</div>
+
+<form method="post">
+    <input type="hidden" name="korisnickoIme" value="@Model.KorisnickoIme" />
+    <table>
+        <tr><td>Korisničko ime:</td><td>@Model.KorisnickoIme</td></tr>
+        <tr><td>JMBG:</td><td>@Model.JMBG</td></tr>
+        <tr><td>Šifra:</td><td><input type="password" name="sifra" value="@Model.Sifra" required /></td></tr>
+        <tr><td>Ime:</td><td><input type="text" name="ime" value="@Model.Ime" required /></td></tr>
+        <tr><td>Prezime:</td><td><input type="text" name="prezime" value="@Model.Prezime" required /></td></tr>
+        <tr><td>Datum rođenja:</td><td><input type="text" name="datumRodjenja" value="@Model.DatumRodjenja.ToString("dd/MM/yyyy")" required /></td></tr>
+        <tr><td>Email:</td><td><input type="email" name="email" value="@Model.Email" required /></td></tr>
+        <tr><td colspan="2"><input type="submit" value="Sačuvaj izmene" /></td></tr>
+    </table>
+</form>

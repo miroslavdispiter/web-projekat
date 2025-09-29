@@ -1,7 +1,41 @@
-﻿
-@{
-    ViewBag.Title = "Index";
-}
+﻿@model List<Autobuski_Prevoznik.Models.Sluzbenik>
 
-<h2>Index</h2>
+<h2>Pregled službenika</h2>
+<div style="color:green">@TempData["Message"]</div>
 
+<table border="1" cellpadding="5">
+    <tr style="background-color:lightgray">
+        <th>Korisničko ime</th>
+        <th>Ime</th>
+        <th>Prezime</th>
+        <th>JMBG</th>
+        <th>Email</th>
+        <th>Datum rođenja</th>
+        <th>Akcija</th>
+    </tr>
+    @foreach (var s in Model)
+    {
+        <tr>
+            <td>@s.KorisnickoIme</td>
+            <td>@s.Ime</td>
+            <td>@s.Prezime</td>
+            <td>@s.JMBG</td>
+            <td>@s.Email</td>
+            <td>@s.DatumRodjenja.ToString("dd/MM/yyyy")</td>
+            <td>
+                @Html.ActionLink("Ažuriraj", "AzurirajSluzbenika", new { korisnickoIme = s.KorisnickoIme })
+                |
+                @if (!s.Blokiran)
+                {
+                    @Html.ActionLink("Blokiraj", "BlokirajSluzbenika", new { korisnickoIme = s.KorisnickoIme }, new { onclick = "return confirm('Da li ste sigurni da želite da blokirate službenika?')" })
+                }
+                else
+                {
+                    <span style="color:red">Blokiran</span>
+                }
+            </td>
+        </tr>
+    }
+</table>
+
+<p>@Html.ActionLink("Kreiraj novog službenika", "KreirajSluzbenika")</p>

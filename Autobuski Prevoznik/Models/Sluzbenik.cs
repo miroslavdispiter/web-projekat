@@ -14,6 +14,7 @@ namespace Autobuski_Prevoznik.Models
         private string _prezime;
         private DateTime _datumRodjenja;
         private string _email;
+        private bool _blokiran;
 
         public string KorisnickoIme
         {
@@ -57,9 +58,15 @@ namespace Autobuski_Prevoznik.Models
             set => _email = value;
         }
 
+        public bool Blokiran
+        {
+            get => _blokiran;
+            set => _blokiran = value;
+        }
+
         public Sluzbenik() { }
 
-        public Sluzbenik(string korisnickoIme, string sifra, string jmbg, string ime, string prezime, DateTime datumRodjenja, string email)
+        public Sluzbenik(string korisnickoIme, string sifra, string jmbg, string ime, string prezime, DateTime datumRodjenja, string email, bool blokiran = false)
         {
             KorisnickoIme = korisnickoIme;
             Sifra = sifra;
@@ -68,6 +75,7 @@ namespace Autobuski_Prevoznik.Models
             Prezime = prezime;
             DatumRodjenja = datumRodjenja;
             Email = email;
+            Blokiran = blokiran;
         }
     }
 }

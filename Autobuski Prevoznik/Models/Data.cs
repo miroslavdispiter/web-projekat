@@ -64,6 +64,9 @@ namespace Autobuski_Prevoznik.Models
                 while ((line = sr.ReadLine()) != null)
                 {
                     string[] tokens = line.Split(';');
+                    bool blokiran = false;
+                    if (tokens.Length > 7)
+                        blokiran = bool.Parse(tokens[7]);
                     Sluzbenik s = new Sluzbenik(
                         tokens[0],
                         tokens[1],
@@ -71,7 +74,8 @@ namespace Autobuski_Prevoznik.Models
                         tokens[3],
                         tokens[4],
                         DateTime.ParseExact(tokens[5], "dd/MM/yyyy", null),
-                        tokens[6]
+                        tokens[6],
+                        blokiran
                     );
                     sluzbenici.Add(s);
                 }
@@ -79,6 +83,41 @@ namespace Autobuski_Prevoznik.Models
 
             return sluzbenici;
         }
+
+        public static void SaveSluzbenik(Sluzbenik sluzbenik, string path)
+        {
+            path = HostingEnvironment.MapPath(path);
+            string line = string.Join(";",
+                sluzbenik.KorisnickoIme,
+                sluzbenik.Sifra,
+                sluzbenik.JMBG,
+                sluzbenik.Ime,
+                sluzbenik.Prezime,
+                sluzbenik.DatumRodjenja.ToString("dd/MM/yyyy"),
+                sluzbenik.Email,
+                sluzbenik.Blokiran
+            );
+            File.AppendAllText(path, line + Environment.NewLine);
+        }
+
+        public static void SaveAllSluzbenici(List<Sluzbenik> sluzbenici, string path)
+        {
+            path = HostingEnvironment.MapPath(path);
+
+            List<string> lines = sluzbenici.Select(s => string.Join(";",
+                s.KorisnickoIme,
+                s.Sifra,
+                s.JMBG,
+                s.Ime,
+                s.Prezime,
+                s.DatumRodjenja.ToString("dd/MM/yyyy"),
+                s.Email,
+                s.Blokiran
+            )).ToList();
+
+            File.WriteAllLines(path, lines);
+        }
+
         public static List<Administrator> ReadAdministratori(string path)
         {
             List<Administrator> administratori = new List<Administrator>();

@@ -69,14 +69,20 @@ namespace Autobuski_Prevoznik.Controllers
                 return RedirectToAction("Index", "Putnik");
             }
 
-            var sluzbenik = sluzbenici.FirstOrDefault(s => s.KorisnickoIme == korisnickoIme && s.Sifra == sifra);
+            Sluzbenik sluzbenik = sluzbenici.FirstOrDefault(s => s.KorisnickoIme == korisnickoIme && s.Sifra == sifra);
             if (sluzbenik != null)
             {
+                if (sluzbenik.Blokiran)
+                {
+                    ViewBag.Message = "Vas nalog je blokiran.";
+                    return View("Index");
+                }
+
                 Session["sluzbenik"] = sluzbenik;
                 return RedirectToAction("Index", "Sluzbenik");
             }
 
-            var admin = administratori.FirstOrDefault(a => a.KorisnickoIme == korisnickoIme && a.Sifra == sifra);
+            Administrator admin = administratori.FirstOrDefault(a => a.KorisnickoIme == korisnickoIme && a.Sifra == sifra);
             if (admin != null)
             {
                 Session["admin"] = admin;
