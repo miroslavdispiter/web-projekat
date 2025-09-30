@@ -1,51 +1,84 @@
 ﻿@model List<Autobuski_Prevoznik.Models.Polazak>
 @{
     ViewBag.Title = "Početna - Putnik";
+    var putnik = (Autobuski_Prevoznik.Models.Putnik)Session["putnik"];
 }
 
-<h2>Dobrodošli, @(((Autobuski_Prevoznik.Models.Putnik)Session["putnik"]).Ime)!</h2>
+<div class="container my-4">
+    <div class="card shadow-sm">
+        <div class="card-body">
+            <h2 class="text-success mb-2">Dobrodošli, @putnik.Ime @putnik.Prezime!</h2>
+            <p class="text-center text-muted mb-4">
+                Izaberite polazak i rezervišite svoju kartu
+            </p>
 
+            @if (TempData["Message"] != null)
+            {
+                <div class="alert alert-success text-center">@TempData["Message"]</div>
+            }
 
-<div style="color:green">@TempData["Message"]</div>
+            <h4 class="text-primary mb-3">Dostupni polasci</h4>
 
-<h3>Lista dostupnih polazaka</h3>
-<table border="1" cellpadding="5">
-    <tr style="background-color:lightgray">
-        <th>ID</th>
-        <th>Polazak</th>
-        <th>Dolazak</th>
-        <th>Mesto polaska</th>
-        <th>Mesto dolaska</th>
-        <th>Slobodna mesta</th>
-        <th>Akcija</th>
-    </tr>
-    @foreach (var p in Model)
-    {
-        <tr>
-            <td>@p.Id</td>
-            <td>@p.DatumVremePolaska.ToString("dd/MM/yyyy HH:mm")</td>
-            <td>@p.OcekivanoDatumVremeDolaska.ToString("dd/MM/yyyy HH:mm")</td>
-            <td>@p.MestoPolaska</td>
-            <td>@p.MestoDolaska</td>
-            <td>@p.BrojMesta</td>
-            <td>
-                @if (p.BrojMesta > 0)
-                {
-                    @Html.ActionLink("Rezerviši", "Rezervisi", "Putnik", new { polazakId = p.Id }, null)
-                }
-                else
-                {
-                    <span style="color:red">Nema mesta</span>
-                }
-            </td>
-        </tr>
-    }
-</table>
+            <table class="table table-striped table-hover align-middle">
+                <thead class="table-primary">
+                    <tr>
+                        <th>ID</th>
+                        <th>Polazak</th>
+                        <th>Dolazak</th>
+                        <th>Ruta</th>
+                        <th>Trajanje</th>
+                        <th>Slobodna mesta</th>
+                        <th>Akcija</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var p in Model)
+                    {
+                        <tr>
+                            <td>@p.Id</td>
+                            <td>@p.DatumVremePolaska.ToString("dd.MM.yyyy HH:mm")</td>
+                            <td>@p.OcekivanoDatumVremeDolaska.ToString("dd.MM.yyyy HH:mm")</td>
+                            <td>@p.MestoPolaska → @p.MestoDolaska</td>
+                            <td>
+                                @{
+                                    var trajanje = p.OcekivanoDatumVremeDolaska - p.DatumVremePolaska;
+                                    <text>@((int)trajanje.TotalHours)h @trajanje.Minutes min</text>
+                                }
+                            </td>
+                            <td>
+                                @if (p.BrojMesta > 0)
+                                {
+                                    <span class="text-success fw-bold">@p.BrojMesta</span>
+                                }
+                                else
+                                {
+                                    <span class="text-danger fw-bold">0</span>
+                                }
+                            </td>
+                            <td>
+                                @if (p.BrojMesta > 0 && p.DatumVremePolaska > DateTime.Now)
+                                {
+                                    @Html.ActionLink("Rezerviši", "Rezervisi", new { polazakId = p.Id },
+                                        new { @class = "btn btn-success btn-sm" })
+                                }
+                                else if (p.DatumVremePolaska <= DateTime.Now)
+                                {
+                                    <span class="text-muted">Prošao</span>
+                                }
+                                else
+                                {
+                                    <span class="text-danger">Popunjeno</span>
+                                }
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
 
-<br />
-
-<p>
-    @Html.ActionLink("Sve rezervacije", "SveRezervacije", "Putnik")
-    |
-    @Html.ActionLink("Odjava", "Logout", "Authentication")
-</p>
+            <div class="d-flex gap-2 mt-3">
+                @Html.ActionLink("📋 Moje rezervacije", "SveRezervacije", null, new { @class = "btn btn-primary" })
+                @Html.ActionLink("🚪 Odjava", "Logout", "Authentication", new { @class = "btn btn-danger" })
+            </div>
+        </div>
+    </div>
+</div>

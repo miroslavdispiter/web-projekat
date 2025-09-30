@@ -1,18 +1,55 @@
 ﻿@model Autobuski_Prevoznik.Models.Sluzbenik
+@{
+    ViewBag.Title = "Ažuriranje službenika";
+}
 
-<h2>Ažuriranje službenika</h2>
-<div style="color:red">@ViewBag.Message</div>
+<div class="container my-4">
+    <div class="card shadow-sm">
+        <div class="card-body">
+            <h2 class="text-primary text-center mb-3">Ažuriranje službenika</h2>
 
-<form method="post">
-    <input type="hidden" name="korisnickoIme" value="@Model.KorisnickoIme" />
-    <table>
-        <tr><td>Korisničko ime:</td><td>@Model.KorisnickoIme</td></tr>
-        <tr><td>JMBG:</td><td>@Model.JMBG</td></tr>
-        <tr><td>Šifra:</td><td><input type="password" name="sifra" value="@Model.Sifra" required /></td></tr>
-        <tr><td>Ime:</td><td><input type="text" name="ime" value="@Model.Ime" required /></td></tr>
-        <tr><td>Prezime:</td><td><input type="text" name="prezime" value="@Model.Prezime" required /></td></tr>
-        <tr><td>Datum rođenja:</td><td><input type="text" name="datumRodjenja" value="@Model.DatumRodjenja.ToString("dd/MM/yyyy")" required /></td></tr>
-        <tr><td>Email:</td><td><input type="email" name="email" value="@Model.Email" required /></td></tr>
-        <tr><td colspan="2"><input type="submit" value="Sačuvaj izmene" /></td></tr>
-    </table>
-</form>
+            @if (ViewBag.Message != null)
+            {
+                <div class="alert alert-danger text-center">@ViewBag.Message</div>
+            }
+
+            <form method="post">
+                <input type="hidden" name="korisnickoIme" value="@Model.KorisnickoIme" />
+
+                <div class="row g-3">
+                    <div class="col-md-6">
+                        <label class="form-label">Korisničko ime</label>
+                        <input type="text" class="form-control" value="@Model.KorisnickoIme" disabled />
+                    </div>
+                    <div class="col-md-6">
+                        <label class="form-label">JMBG</label>
+                        <input type="text" class="form-control" value="@Model.JMBG" disabled />
+                    </div>
+                    <div class="col-md-6">
+                        <label for="ime" class="form-label">Ime</label>
+                        <input id="ime" name="ime" type="text" class="form-control" value="@Model.Ime" required />
+                    </div>
+                    <div class="col-md-6">
+                        <label for="prezime" class="form-label">Prezime</label>
+                        <input id="prezime" name="prezime" type="text" class="form-control" value="@Model.Prezime" required />
+                    </div>
+                    <div class="col-md-6">
+                        <label for="sifra" class="form-label">Šifra</label>
+                        <input id="sifra" name="sifra" type="password" class="form-control" value="@Model.Sifra" required />
+                    </div>
+                    <div class="col-md-6">
+                        <label for="datumRodjenja" class="form-label">Datum rođenja</label>
+                        <input id="datumRodjenja" name="datumRodjenja" type="text" class="form-control"
+                               value="@Model.DatumRodjenja.ToString("dd/MM/yyyy")" required />
+                    </div>
+                    <div class="col-12">
+                        <label for="email" class="form-label">Email</label>
+                        <input id="email" name="email" type="email" class="form-control" value="@Model.Email" required />
+                    </div>
+                </div>
+
+                <button type="submit" class="btn btn-primary w-100 mt-3 fw-bold">Sačuvaj izmene</button>
+            </form>
+        </div>
+    </div>
+</div>

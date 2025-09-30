@@ -1,40 +1,44 @@
 ﻿<!DOCTYPE html>
 <html>
-<head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>@ViewBag.Title - My ASP.NET Application</title>
-    <link href="~/Content/Site.css" rel="stylesheet" type="text/css" />
-    <link href="~/Content/bootstrap.min.css" rel="stylesheet" type="text/css" />
-    <script src="~/Scripts/modernizr-2.6.2.js"></script>
-</head>
-<body>
-    <div class="navbar navbar-inverse navbar-fixed-top">
-        <div class="container">
-            <div class="navbar-header">
-                <button type="button" class="navbar-toggle" data-toggle="collapse" data-target=".navbar-collapse">
-                    <span class="icon-bar"></span>
-                    <span class="icon-bar"></span>
-                    <span class="icon-bar"></span>
-                </button>
-                @Html.ActionLink("Application name", "Index", "Home", new { area = "" }, new { @class = "navbar-brand" })
-            </div>
-            <div class="navbar-collapse collapse">
-                <ul class="nav navbar-nav">
-                </ul>
-            </div>
-        </div>
-    </div>
+    <head>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>@ViewBag.Title - Autobuski Prevoznik</title>
+        <link href="~/Content/bootstrap.min.css" rel="stylesheet" />
+        <link href="~/Content/custom.css" rel="stylesheet" />
+    </head>
+    <body>
 
-    <div class="container body-content">
-        @RenderBody()
-        <hr />
-        <footer>
-            <p>&copy; @DateTime.Now.Year - My ASP.NET Application</p>
-        </footer>
-    </div>
+        <nav class="navbar navbar-expand bg-primary">
+            <div class="container justify-content-center gap-2">
+                @if (Session["admin"] != null)
+                {
+                    <a href="@Url.Action("Index", "Administrator")" class="btn btn-warning fw-bold">Administracija</a>
+                    <a href="@Url.Action("Logout", "Authentication")" class="btn btn-danger fw-bold">Odjava</a>
+                }
+                else if (Session["sluzbenik"] != null)
+                {
+                    <a href="@Url.Action("Index", "Sluzbenik")" class="btn btn-success fw-bold">Moji polasci</a>
+                    <a href="@Url.Action("Logout", "Authentication")" class="btn btn-danger fw-bold">Odjava</a>
+                }
+                else if (Session["putnik"] != null)
+                {
+                    <a href="@Url.Action("Index", "Putnik")" class="btn btn-success fw-bold">Polasci</a>
+                    <a href="@Url.Action("SveRezervacije", "Putnik")" class="btn btn-info fw-bold">Moje rezervacije</a>
+                    <a href="@Url.Action("Logout", "Authentication")" class="btn btn-danger fw-bold">Odjava</a>
+                }
+                else
+                {
+                    <a href="@Url.Action("Index", "Authentication")" class="btn btn-primary fw-bold">Prijava</a>
+                    <a href="@Url.Action("Register", "Authentication")" class="btn btn-success fw-bold">Registracija</a>
+                }
+            </div>
+        </nav>
 
-    <script src="~/Scripts/jquery-1.10.2.min.js"></script>
-    <script src="~/Scripts/bootstrap.min.js"></script>
-</body>
+        <main class="flex-fill container body-content">
+            @RenderBody()
+        </main>
+
+        <script src="~/Scripts/bootstrap.min.js"></script>
+    </body>
 </html>

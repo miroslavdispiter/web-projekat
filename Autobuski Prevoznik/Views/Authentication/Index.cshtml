@@ -2,28 +2,33 @@
     ViewBag.Title = "Login";
 }
 
-<h2>Login</h2>
+<div class="card shadow-sm mx-auto" style="max-width: 450px;">
+    <div class="card-body">
+        <h2 class="text-center text-primary mb-3">Login</h2>
 
-<div style="color:red">@ViewBag.Message</div>
+        @if (ViewBag.Message != null)
+        {
+            <div class="alert alert-danger text-center p-2">@ViewBag.Message</div>
+        }
 
-<form action="~/Authentication/Login" method="post">
-    <table>
-        <tr>
-            <td>Korisničko ime:</td>
-            <td><input type="text" name="korisnickoIme" required /></td>
-        </tr>
-        <tr>
-            <td>Šifra:</td>
-            <td><input type="password" name="sifra" required /></td>
-        </tr>
-        <tr>
-            <td colspan="2">
-                <input type="submit" value="Prijava" />
-            </td>
-        </tr>
-    </table>
-</form>
+        <form action="~/Authentication/Login" method="post">
+            <div class="mb-3">
+                <label for="korisnickoIme" class="form-label">Korisničko ime</label>
+                <input id="korisnickoIme" type="text" name="korisnickoIme"
+                       class="form-control" required />
+            </div>
 
-<br />
+            <div class="mb-3">
+                <label for="sifra" class="form-label">Šifra</label>
+                <input id="sifra" type="password" name="sifra"
+                       class="form-control" required />
+            </div>
 
-<a href="~/Authentication/Register">Registruj se kao putnik</a>
+            <button type="submit" class="btn btn-primary w-100 fw-bold">Prijava</button>
+        </form>
+
+        <div class="text-center mt-3">
+            <a href="~/Authentication/Register">Registruj se kao putnik</a>
+        </div>
+    </div>
+</div>

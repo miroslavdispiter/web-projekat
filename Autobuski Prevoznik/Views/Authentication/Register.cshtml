@@ -1,16 +1,63 @@
-﻿<h2>Registracija putnika</h2>
-<div>@ViewBag.Message</div>
+﻿@{
+    ViewBag.Title = "Registracija putnika";
+}
 
-<form action="Register" method="post">
-    <table>
-        <tr><td>Korisničko ime:</td><td><input type="text" name="korisnickoIme" required /></td></tr>
-        <tr><td>Šifra:</td><td><input type="password" name="sifra" required /></td></tr>
-        <tr><td>JMBG:</td><td><input type="text" name="jmbg" maxlength="13" required /></td></tr>
-        <tr><td>Ime:</td><td><input type="text" name="ime" required /></td></tr>
-        <tr><td>Prezime:</td><td><input type="text" name="prezime" required /></td></tr>
-        <tr><td>Datum rođenja:</td><td><input type="text" name="datumRodjenja" placeholder="dd/MM/yyyy" required /></td></tr>
-        <tr><td>Email:</td><td><input type="email" name="email" required /></td></tr>
-        <tr><td>Broj pasoša:</td><td><input type="text" name="brojPasosa" required /></td></tr>
-        <tr><td colspan="2"><input type="submit" value="Registruj se" /></td></tr>
-    </table>
-</form>
+<div class="card shadow-sm mx-auto" style="max-width: 600px;">
+    <div class="card-body">
+        <h2 class="text-center text-primary mb-3">Registracija</h2>
+
+        @if (ViewBag.Message != null)
+        {
+            <div class="alert alert-danger text-center p-2">@ViewBag.Message</div>
+        }
+
+        <form action="Register" method="post">
+            <div class="row g-3">
+                <div class="col-md-6">
+                    <label for="korisnickoIme" class="form-label">Korisničko ime</label>
+                    <input id="korisnickoIme" name="korisnickoIme" type="text"
+                           class="form-control" required />
+                </div>
+                <div class="col-md-6">
+                    <label for="sifra" class="form-label">Šifra</label>
+                    <input id="sifra" name="sifra" type="password"
+                           class="form-control" required />
+                </div>
+                <div class="col-md-6">
+                    <label for="ime" class="form-label">Ime</label>
+                    <input id="ime" name="ime" type="text"
+                           class="form-control" required />
+                </div>
+                <div class="col-md-6">
+                    <label for="prezime" class="form-label">Prezime</label>
+                    <input id="prezime" name="prezime" type="text"
+                           class="form-control" required />
+                </div>
+                <div class="col-md-6">
+                    <label for="jmbg" class="form-label">JMBG</label>
+                    <input id="jmbg" name="jmbg" type="text"
+                           class="form-control" maxlength="13" required />
+                </div>
+                <div class="col-md-6">
+                    <label for="datumRodjenja" class="form-label">Datum rođenja</label>
+                    <input id="datumRodjenja" name="datumRodjenja"
+                           class="form-control" placeholder="dd/MM/yyyy" required />
+                </div>
+                <div class="col-md-6">
+                    <label for="email" class="form-label">Email</label>
+                    <input id="email" name="email" type="email"
+                           class="form-control" required />
+                </div>
+                <div class="col-md-6">
+                    <label for="brojPasosa" class="form-label">Broj pasoša</label>
+                    <input id="brojPasosa" name="brojPasosa"
+                           class="form-control" required />
+                </div>
+            </div>
+
+            <button type="submit" class="btn btn-success w-100 fw-bold mt-3">
+                Registruj se
+            </button>
+        </form>
+    </div>
+</div>
