@@ -57,7 +57,8 @@
             }
 
             <div class="mt-3">
-                @Html.ActionLink("← Nazad na polaske", "Index", null, new { @class = "btn btn-outline-primary" })
+                <button type="button" class="btn btn-primary fw-bold"
+                        onclick="location.href='@Url.Action("Index")'">← Nazad na polaske</button>
             </div>
         </div>
     </div>

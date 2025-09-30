@@ -4,7 +4,7 @@
 }
 
 <div class="container my-4">
-    <div class="card shadow-sm">
+    <div class="card shadow-sm mx-auto" style="max-width: 700px;">
         <div class="card-body">
             <h2 class="text-primary text-center mb-3">Ažuriranje službenika</h2>
 
@@ -42,13 +42,21 @@
                         <input id="datumRodjenja" name="datumRodjenja" type="text" class="form-control"
                                value="@Model.DatumRodjenja.ToString("dd/MM/yyyy")" required />
                     </div>
-                    <div class="col-12">
+                    <!-- Email sada samo pola reda -->
+                    <div class="col-md-6">
                         <label for="email" class="form-label">Email</label>
                         <input id="email" name="email" type="email" class="form-control" value="@Model.Email" required />
                     </div>
                 </div>
 
-                <button type="submit" class="btn btn-primary w-100 mt-3 fw-bold">Sačuvaj izmene</button>
+                <!-- Dugmad -->
+                <div class="d-flex justify-content-between mt-4">
+                    @Html.ActionLink("← Nazad", "Index", null, new { @class = "btn btn-primary btn-back" })
+
+                    <button type="submit" class="btn btn-success btn-form">
+                        Sačuvaj izmene
+                    </button>
+                </div>
             </form>
         </div>
     </div>

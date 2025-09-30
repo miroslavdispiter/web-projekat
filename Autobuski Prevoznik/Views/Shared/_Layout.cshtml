@@ -13,18 +13,14 @@
             <div class="container justify-content-center gap-2">
                 @if (Session["admin"] != null)
                 {
-                    <a href="@Url.Action("Index", "Administrator")" class="btn btn-warning fw-bold">Administracija</a>
                     <a href="@Url.Action("Logout", "Authentication")" class="btn btn-danger fw-bold">Odjava</a>
                 }
                 else if (Session["sluzbenik"] != null)
                 {
-                    <a href="@Url.Action("Index", "Sluzbenik")" class="btn btn-success fw-bold">Moji polasci</a>
                     <a href="@Url.Action("Logout", "Authentication")" class="btn btn-danger fw-bold">Odjava</a>
                 }
                 else if (Session["putnik"] != null)
                 {
-                    <a href="@Url.Action("Index", "Putnik")" class="btn btn-success fw-bold">Polasci</a>
-                    <a href="@Url.Action("SveRezervacije", "Putnik")" class="btn btn-info fw-bold">Moje rezervacije</a>
                     <a href="@Url.Action("Logout", "Authentication")" class="btn btn-danger fw-bold">Odjava</a>
                 }
                 else

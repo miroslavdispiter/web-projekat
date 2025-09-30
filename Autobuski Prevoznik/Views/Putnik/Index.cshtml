@@ -7,17 +7,17 @@
 <div class="container my-4">
     <div class="card shadow-sm">
         <div class="card-body">
-            <h2 class="text-success mb-2">Dobrodošli, @putnik.Ime @putnik.Prezime!</h2>
-            <p class="text-center text-muted mb-4">
+            <h2 class="text-primary text-center mb-2">
+                Dobrodošli, @putnik.Ime @putnik.Prezime!
+            </h2>
+            <h4 class="text-center text-primary fw-bold mb-4">
                 Izaberite polazak i rezervišite svoju kartu
-            </p>
+            </h4>
 
             @if (TempData["Message"] != null)
             {
                 <div class="alert alert-success text-center">@TempData["Message"]</div>
             }
-
-            <h4 class="text-primary mb-3">Dostupni polasci</h4>
 
             <table class="table table-striped table-hover align-middle">
                 <thead class="table-primary">
@@ -28,7 +28,7 @@
                         <th>Ruta</th>
                         <th>Trajanje</th>
                         <th>Slobodna mesta</th>
-                        <th>Akcija</th>
+                        <th>Rezervacija</th>
                     </tr>
                 </thead>
                 <tbody>
@@ -63,7 +63,7 @@
                                 }
                                 else if (p.DatumVremePolaska <= DateTime.Now)
                                 {
-                                    <span class="text-muted">Prošao</span>
+                                    <span class="text-muted">Voz prošao</span>
                                 }
                                 else
                                 {
@@ -76,8 +76,7 @@
             </table>
 
             <div class="d-flex gap-2 mt-3">
-                @Html.ActionLink("📋 Moje rezervacije", "SveRezervacije", null, new { @class = "btn btn-primary" })
-                @Html.ActionLink("🚪 Odjava", "Logout", "Authentication", new { @class = "btn btn-danger" })
+                @Html.ActionLink("Moje rezervacije", "SveRezervacije", null, new { @class = "btn btn-primary" })
             </div>
         </div>
     </div>

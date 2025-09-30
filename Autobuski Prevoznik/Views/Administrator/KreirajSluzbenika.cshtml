@@ -3,7 +3,7 @@
 }
 
 <div class="container my-4">
-    <div class="card shadow-sm">
+    <div class="card shadow-sm mx-auto" style="max-width: 700px;">
         <div class="card-body">
             <h2 class="text-primary text-center mb-3">Kreiranje službenika</h2>
 
@@ -12,47 +12,53 @@
                 <div class="alert alert-danger text-center">@ViewBag.Message</div>
             }
 
-            <form method="post">
-                <div class="row g-3">
-                    <div class="col-md-6">
-                        <label for="korisnickoIme" class="form-label">Korisničko ime</label>
-                        <input id="korisnickoIme" name="korisnickoIme" type="text"
-                               class="form-control" required />
-                    </div>
-                    <div class="col-md-6">
-                        <label for="sifra" class="form-label">Šifra</label>
-                        <input id="sifra" name="sifra" type="password"
-                               class="form-control" required />
-                    </div>
-                    <div class="col-md-6">
-                        <label for="ime" class="form-label">Ime</label>
-                        <input id="ime" name="ime" type="text"
-                               class="form-control" required />
-                    </div>
-                    <div class="col-md-6">
-                        <label for="prezime" class="form-label">Prezime</label>
-                        <input id="prezime" name="prezime" type="text"
-                               class="form-control" required />
-                    </div>
-                    <div class="col-md-6">
-                        <label for="jmbg" class="form-label">JMBG</label>
-                        <input id="jmbg" name="jmbg" type="text"
-                               class="form-control" maxlength="13" required />
-                    </div>
-                    <div class="col-md-6">
-                        <label for="datumRodjenja" class="form-label">Datum rođenja</label>
-                        <input id="datumRodjenja" name="datumRodjenja" type="text"
-                               class="form-control" placeholder="dd/MM/yyyy" required />
-                    </div>
-                    <div class="col-12">
-                        <label for="email" class="form-label">Email</label>
-                        <input id="email" name="email" type="email"
-                               class="form-control" required />
-                    </div>
+        <form method="post">
+            <div class="row g-3">
+                <div class="col-md-6">
+                    <label for="korisnickoIme" class="form-label">Korisničko ime</label>
+                    <input id="korisnickoIme" name="korisnickoIme" type="text"
+                           class="form-control" required />
                 </div>
+                <div class="col-md-6">
+                    <label for="sifra" class="form-label">Šifra</label>
+                    <input id="sifra" name="sifra" type="password"
+                           class="form-control" required />
+                </div>
+                <div class="col-md-6">
+                    <label for="ime" class="form-label">Ime</label>
+                    <input id="ime" name="ime" type="text"
+                           class="form-control" required />
+                </div>
+                <div class="col-md-6">
+                    <label for="prezime" class="form-label">Prezime</label>
+                    <input id="prezime" name="prezime" type="text"
+                           class="form-control" required />
+                </div>
+                <div class="col-md-6">
+                    <label for="jmbg" class="form-label">JMBG</label>
+                    <input id="jmbg" name="jmbg" type="text"
+                           class="form-control" maxlength="13" required />
+                </div>
+                <div class="col-md-6">
+                    <label for="datumRodjenja" class="form-label">Datum rođenja</label>
+                    <input id="datumRodjenja" name="datumRodjenja" type="text"
+                           class="form-control" placeholder="dd/MM/yyyy" required />
+                </div>
+                <div class="col-md-6">
+                    <label for="email" class="form-label">Email</label>
+                    <input id="email" name="email" type="email"
+                           class="form-control" required />
+                </div>
+            </div>
 
-                <button type="submit" class="btn btn-success w-100 mt-3 fw-bold">Kreiraj službenika</button>
-            </form>
+            <div class="d-flex justify-content-between mt-4">
+                @Html.ActionLink("← Nazad", "Index", null, new { @class = "btn btn-primary btn-back" })
+
+                <button type="submit" class="btn btn-success btn-form">
+                    Kreiraj službenika
+                </button>
+            </div>
+        </form>
         </div>
     </div>
 </div>

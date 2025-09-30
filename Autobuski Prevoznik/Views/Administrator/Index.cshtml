@@ -46,14 +46,14 @@
                             </td>
                             <td>
                                 @Html.ActionLink("Ažuriraj", "AzurirajSluzbenika", new { korisnickoIme = s.KorisnickoIme },
-                                    new { @class = "btn btn-sm btn-outline-primary" })
+                                    new { @class = "btn btn-sm btn-primary fw-bold" })
                                 @if (!s.Blokiran)
                                 {
                                     @Html.ActionLink("Blokiraj", "BlokirajSluzbenika",
                                         new { korisnickoIme = s.KorisnickoIme },
                                         new
                                              {
-                                            @class = "btn btn-sm btn-outline-danger ms-2",
+                                            @class = "btn btn-sm btn-danger fw-bold ms-2",
                                             onclick = "return confirm('Da li ste sigurni da želite da blokirate službenika?')"
                                         })
                                 }
