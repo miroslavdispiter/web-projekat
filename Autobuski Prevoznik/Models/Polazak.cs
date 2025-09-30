@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.ComponentModel.DataAnnotations;
 using System.Linq;
 using System.Web;
 
@@ -21,30 +22,37 @@ namespace Autobuski_Prevoznik.Models
             set => _id = value;
         }
 
+        [Required(ErrorMessage = "Datum polaska je obavezan.")]
+        [DataType(DataType.DateTime, ErrorMessage = "Unesite validan datum i vreme.")]
         public DateTime DatumVremePolaska
         {
             get => _datumVremePolaska;
             set => _datumVremePolaska = value;
         }
 
+        [Required(ErrorMessage = "Datum dolaska je obavezan.")]
+        [DataType(DataType.DateTime, ErrorMessage = "Unesite validan datum i vreme.")]
         public DateTime OcekivanoDatumVremeDolaska
         {
             get => _ocekivanoDatumVremeDolaska;
             set => _ocekivanoDatumVremeDolaska = value;
         }
 
+        [Required(ErrorMessage = "Mesto polaska je obavezno.")]
         public string MestoPolaska
         {
             get => _mestoPolaska;
             set => _mestoPolaska = value;
         }
 
+        [Required(ErrorMessage = "Mesto dolaska je obavezno.")]
         public string MestoDolaska
         {
             get => _mestoDolaska;
             set => _mestoDolaska = value;
         }
 
+        [Range(1, 200, ErrorMessage = "Broj mesta mora biti bar 1.")]
         public int BrojMesta
         {
             get => _brojMesta;

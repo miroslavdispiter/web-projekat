@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.ComponentModel.DataAnnotations;
 using System.Linq;
 using System.Web;
 
@@ -20,18 +21,21 @@ namespace Autobuski_Prevoznik.Models
             set => _id = value;
         }
 
+        [Required]
         public Putnik Putnik
         {
             get => _putnik;
             set => _putnik = value;
         }
 
+        [Required]
         public Polazak Polazak
         {
             get => _polazak;
             set => _polazak = value;
         }
 
+        [Required(ErrorMessage = "Status je obavezan.")]
         public string Status
         {
             get => _status;

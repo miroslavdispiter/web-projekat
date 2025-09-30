@@ -1,4 +1,5 @@
-﻿@{
+﻿@model Autobuski_Prevoznik.Models.Putnik
+@{
     ViewBag.Title = "Login";
 }
 
@@ -11,23 +12,24 @@
             <div class="alert alert-danger text-center p-2">@ViewBag.Message</div>
         }
 
-        <form action="~/Authentication/Login" method="post">
+        @using (Html.BeginForm("Login", "Authentication", FormMethod.Post))
+        {
             <div class="mb-3">
-                <label for="korisnickoIme" class="form-label">Korisničko ime</label>
-                <input id="korisnickoIme" type="text" name="korisnickoIme"
-                       class="form-control" required />
+                @Html.LabelFor(m => m.KorisnickoIme, new { @class = "form-label" })
+                @Html.EditorFor(m => m.KorisnickoIme, new { htmlAttributes = new { @class = "form-control" } })
+                @Html.ValidationMessageFor(m => m.KorisnickoIme, "", new { @class = "text-danger" })
             </div>
 
             <div class="mb-3">
-                <label for="sifra" class="form-label">Šifra</label>
-                <input id="sifra" type="password" name="sifra"
-                       class="form-control" required />
+                @Html.LabelFor(m => m.Sifra, new { @class = "form-label" })
+                @Html.PasswordFor(m => m.Sifra, new { @class = "form-control" })
+                @Html.ValidationMessageFor(m => m.Sifra, "", new { @class = "text-danger" })
             </div>
 
             <button type="submit" class="btn btn-primary btn-login">
                 Prijava
             </button>
-        </form>
+        }
 
         <div class="text-center form-footer-link">
             <a href="~/Authentication/Register">Registruj se kao putnik</a>

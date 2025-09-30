@@ -13,51 +13,58 @@
                 <div class="alert alert-danger text-center">@ViewBag.Message</div>
             }
 
-            <form method="post">
-                <input type="hidden" name="korisnickoIme" value="@Model.KorisnickoIme" />
+            @using (Html.BeginForm("AzurirajSluzbenika", "Administrator", FormMethod.Post))
+            {
+                @Html.HiddenFor(m => m.KorisnickoIme)
 
-                <div class="row g-3">
-                    <div class="col-md-6">
-                        <label class="form-label">Korisničko ime</label>
-                        <input type="text" class="form-control" value="@Model.KorisnickoIme" disabled />
-                    </div>
-                    <div class="col-md-6">
-                        <label class="form-label">JMBG</label>
-                        <input type="text" class="form-control" value="@Model.JMBG" disabled />
-                    </div>
-                    <div class="col-md-6">
-                        <label for="ime" class="form-label">Ime</label>
-                        <input id="ime" name="ime" type="text" class="form-control" value="@Model.Ime" required />
-                    </div>
-                    <div class="col-md-6">
-                        <label for="prezime" class="form-label">Prezime</label>
-                        <input id="prezime" name="prezime" type="text" class="form-control" value="@Model.Prezime" required />
-                    </div>
-                    <div class="col-md-6">
-                        <label for="sifra" class="form-label">Šifra</label>
-                        <input id="sifra" name="sifra" type="password" class="form-control" value="@Model.Sifra" required />
-                    </div>
-                    <div class="col-md-6">
-                        <label for="datumRodjenja" class="form-label">Datum rođenja</label>
-                        <input id="datumRodjenja" name="datumRodjenja" type="text" class="form-control"
-                               value="@Model.DatumRodjenja.ToString("dd/MM/yyyy")" required />
-                    </div>
-                    <!-- Email sada samo pola reda -->
-                    <div class="col-md-6">
-                        <label for="email" class="form-label">Email</label>
-                        <input id="email" name="email" type="email" class="form-control" value="@Model.Email" required />
-                    </div>
-                </div>
+        <div class="row g-3">
+            <div class="col-md-6">
+                <label class="form-label">Korisničko ime</label>
+                <input type="text" class="form-control" value="@Model.KorisnickoIme" disabled />
+            </div>
 
-                <!-- Dugmad -->
+            <div class="col-md-6">
+                <label class="form-label">JMBG</label>
+                <input type="text" class="form-control" value="@Model.JMBG" disabled />
+            </div>
+
+            <div class="col-md-6">
+                @Html.LabelFor(m => m.Ime)
+                @Html.EditorFor(m => m.Ime, new { htmlAttributes = new { @class = "form-control" } })
+                @Html.ValidationMessageFor(m => m.Ime, "", new { @class = "text-danger" })
+            </div>
+
+            <div class="col-md-6">
+                @Html.LabelFor(m => m.Prezime)
+                @Html.EditorFor(m => m.Prezime, new { htmlAttributes = new { @class = "form-control" } })
+                @Html.ValidationMessageFor(m => m.Prezime, "", new { @class = "text-danger" })
+            </div>
+
+            <div class="col-md-6">
+                @Html.LabelFor(m => m.Sifra)
+                @Html.PasswordFor(m => m.Sifra, new { @class = "form-control" })
+                @Html.ValidationMessageFor(m => m.Sifra, "", new { @class = "text-danger" })
+            </div>
+
+            <div class="col-md-6">
+                <label for="datumRodjenja" class="form-label">Datum rođenja</label>
+                <input id="datumRodjenja" name="datumRodjenja" type="text" class="form-control"
+                       value="@Model.DatumRodjenja.ToString("dd/MM/yyyy")" required />
+            </div>
+
+
+            <div class="col-md-6">
+                @Html.LabelFor(m => m.Email)
+                @Html.EditorFor(m => m.Email, new { htmlAttributes = new { @class = "form-control" } })
+                @Html.ValidationMessageFor(m => m.Email, "", new { @class = "text-danger" })
+            </div>
+        </div>
+
                 <div class="d-flex justify-content-between mt-4">
                     @Html.ActionLink("← Nazad", "Index", null, new { @class = "btn btn-primary btn-back" })
-
-                    <button type="submit" class="btn btn-success btn-form">
-                        Sačuvaj izmene
-                    </button>
+                    <button type="submit" class="btn btn-success btn-form">Sačuvaj izmene</button>
                 </div>
-            </form>
+            }
         </div>
     </div>
 </div>

@@ -1,4 +1,5 @@
-﻿@{
+﻿@model Autobuski_Prevoznik.Models.Polazak
+@{
     ViewBag.Title = "Kreiranje polaska";
 }
 
@@ -7,12 +8,8 @@
         <div class="card-body">
             <h2 class="text-primary text-center mb-3">Kreiranje novog polaska</h2>
 
-            @if (ViewBag.Message != null)
+            @using (Html.BeginForm("KreirajPolazak", "Sluzbenik", FormMethod.Post))
             {
-                <div class="alert alert-danger text-center">@ViewBag.Message</div>
-            }
-
-            <form method="post">
                 <div class="row g-3">
                     <div class="col-md-6">
                         <label for="datumPolaska" class="form-label">Datum i vreme polaska</label>
@@ -25,30 +22,29 @@
                                class="form-control" required />
                     </div>
                     <div class="col-md-6">
-                        <label for="mestoPolaska" class="form-label">Mesto polaska</label>
-                        <input id="mestoPolaska" name="mestoPolaska" type="text"
-                               class="form-control" required />
+                        @Html.LabelFor(m => m.MestoPolaska)
+                        @Html.EditorFor(m => m.MestoPolaska, new { htmlAttributes = new { @class = "form-control" } })
+                        @Html.ValidationMessageFor(m => m.MestoPolaska, "", new { @class = "text-danger" })
                     </div>
+
                     <div class="col-md-6">
-                        <label for="mestoDolaska" class="form-label">Mesto dolaska</label>
-                        <input id="mestoDolaska" name="mestoDolaska" type="text"
-                               class="form-control" required />
+                        @Html.LabelFor(m => m.MestoDolaska)
+                        @Html.EditorFor(m => m.MestoDolaska, new { htmlAttributes = new { @class = "form-control" } })
+                        @Html.ValidationMessageFor(m => m.MestoDolaska, "", new { @class = "text-danger" })
                     </div>
+
                     <div class="col-md-6">
-                        <label for="brojMesta" class="form-label">Broj mesta</label>
-                        <input id="brojMesta" name="brojMesta" type="number" min="1"
-                               class="form-control" required />
+                        @Html.LabelFor(m => m.BrojMesta)
+                        @Html.EditorFor(m => m.BrojMesta, new { htmlAttributes = new { @class = "form-control", type = "number" } })
+                        @Html.ValidationMessageFor(m => m.BrojMesta, "", new { @class = "text-danger" })
                     </div>
                 </div>
 
                 <div class="d-flex justify-content-between mt-4">
                     @Html.ActionLink("← Nazad", "Index", null, new { @class = "btn btn-primary btn-back" })
-
-                    <button type="submit" class="btn btn-success btn-form">
-                        Kreiraj polazak
-                    </button>
+                    <button type="submit" class="btn btn-success btn-form">Kreiraj polazak</button>
                 </div>
-            </form>
+            }
         </div>
     </div>
 </div>

@@ -1,4 +1,5 @@
-﻿@{
+﻿@model Autobuski_Prevoznik.Models.Putnik
+@{
     ViewBag.Title = "Registracija putnika";
 }
 
@@ -11,53 +12,62 @@
             <div class="alert alert-danger text-center p-2">@ViewBag.Message</div>
         }
 
-    <form action="Register" method="post">
-        <div class="row g-3">
-            <div class="col-md-6">
-                <label for="korisnickoIme" class="form-label">Korisničko ime</label>
-                <input id="korisnickoIme" name="korisnickoIme" type="text"
-                       class="form-control" required />
-            </div>
-            <div class="col-md-6">
-                <label for="sifra" class="form-label">Šifra</label>
-                <input id="sifra" name="sifra" type="password"
-                       class="form-control" required />
-            </div>
-            <div class="col-md-6">
-                <label for="ime" class="form-label">Ime</label>
-                <input id="ime" name="ime" type="text"
-                       class="form-control" required />
-            </div>
-            <div class="col-md-6">
-                <label for="prezime" class="form-label">Prezime</label>
-                <input id="prezime" name="prezime" type="text"
-                       class="form-control" required />
-            </div>
-            <div class="col-md-6">
-                <label for="jmbg" class="form-label">JMBG</label>
-                <input id="jmbg" name="jmbg" type="text"
-                       class="form-control" maxlength="13" required />
-            </div>
-            <div class="col-md-6">
-                <label for="datumRodjenja" class="form-label">Datum rođenja</label>
-                <input id="datumRodjenja" name="datumRodjenja"
-                       class="form-control" placeholder="dd/MM/yyyy" required />
-            </div>
-            <div class="col-md-6">
-                <label for="email" class="form-label">Email</label>
-                <input id="email" name="email" type="email"
-                       class="form-control" required />
-            </div>
-            <div class="col-md-6">
-                <label for="brojPasosa" class="form-label">Broj pasoša</label>
-                <input id="brojPasosa" name="brojPasosa"
-                       class="form-control" required />
-            </div>
-        </div>
+        @using (Html.BeginForm("Register", "Authentication", FormMethod.Post))
+        {
+            <div class="row g-3">
+                <div class="col-md-6">
+                    @Html.LabelFor(m => m.KorisnickoIme, new { @class = "form-label" })
+                    @Html.EditorFor(m => m.KorisnickoIme, new { htmlAttributes = new { @class = "form-control" } })
+                    @Html.ValidationMessageFor(m => m.KorisnickoIme, "", new { @class = "text-danger" })
+                </div>
 
-        <button type="submit" class="btn btn-success btn-register">
-            Registruj se
-        </button>
-    </form>
+                <div class="col-md-6">
+                    @Html.LabelFor(m => m.Sifra, new { @class = "form-label" })
+                    @Html.PasswordFor(m => m.Sifra, new { @class = "form-control" })
+                    @Html.ValidationMessageFor(m => m.Sifra, "", new { @class = "text-danger" })
+                </div>
+
+                <div class="col-md-6">
+                    @Html.LabelFor(m => m.Ime, new { @class = "form-label" })
+                    @Html.EditorFor(m => m.Ime, new { htmlAttributes = new { @class = "form-control" } })
+                    @Html.ValidationMessageFor(m => m.Ime, "", new { @class = "text-danger" })
+                </div>
+
+                <div class="col-md-6">
+                    @Html.LabelFor(m => m.Prezime, new { @class = "form-label" })
+                    @Html.EditorFor(m => m.Prezime, new { htmlAttributes = new { @class = "form-control" } })
+                    @Html.ValidationMessageFor(m => m.Prezime, "", new { @class = "text-danger" })
+                </div>
+
+                <div class="col-md-6">
+                    @Html.LabelFor(m => m.JMBG, new { @class = "form-label" })
+                    @Html.EditorFor(m => m.JMBG, new { htmlAttributes = new { @class = "form-control" } })
+                    @Html.ValidationMessageFor(m => m.JMBG, "", new { @class = "text-danger" })
+                </div>
+
+                <div class="col-md-6">
+                    <label for="datumRodjenja" class="form-label">Datum rođenja</label>
+                    <input id="datumRodjenja" name="datumRodjenja"
+                           class="form-control" placeholder="dd/MM/yyyy" required />
+                </div>
+
+
+                <div class="col-md-6">
+                    @Html.LabelFor(m => m.Email, new { @class = "form-label" })
+                    @Html.EditorFor(m => m.Email, new { htmlAttributes = new { @class = "form-control" } })
+                    @Html.ValidationMessageFor(m => m.Email, "", new { @class = "text-danger" })
+                </div>
+
+                <div class="col-md-6">
+                    @Html.LabelFor(m => m.BrojPasosa, new { @class = "form-label" })
+                    @Html.EditorFor(m => m.BrojPasosa, new { htmlAttributes = new { @class = "form-control" } })
+                    @Html.ValidationMessageFor(m => m.BrojPasosa, "", new { @class = "text-danger" })
+                </div>
+            </div>
+
+            <button type="submit" class="btn btn-success btn-register">
+                Registruj se
+            </button>
+        }
     </div>
 </div>
