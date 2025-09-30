@@ -10,8 +10,7 @@ namespace Autobuski_Prevoznik.Controllers
     public class AdministratorController : Controller
     {
         // GET: Administrator
-        public ActionResult Index(string filterIme = "", string filterPrezime = "", string filterJmbg = "",
-                          string filterEmail = "", string sortBy = "", string sortOrder = "asc")
+        public ActionResult Index(string filterIme = "", string filterPrezime = "", string filterJmbg = "", string filterEmail = "", string filterDatumRodjenja = "", string sortBy = "", string sortOrder = "asc")
         {
             // autorizacija
             if (Session["admin"] == null)
@@ -22,15 +21,14 @@ namespace Autobuski_Prevoznik.Controllers
             // filtriranje
             if (!string.IsNullOrEmpty(filterIme))
                 sluzbenici = sluzbenici.Where(s => s.Ime.ToLower().Contains(filterIme.ToLower())).ToList();
-
             if (!string.IsNullOrEmpty(filterPrezime))
                 sluzbenici = sluzbenici.Where(s => s.Prezime.ToLower().Contains(filterPrezime.ToLower())).ToList();
-
             if (!string.IsNullOrEmpty(filterJmbg))
                 sluzbenici = sluzbenici.Where(s => s.JMBG.Contains(filterJmbg)).ToList();
-
             if (!string.IsNullOrEmpty(filterEmail))
                 sluzbenici = sluzbenici.Where(s => s.Email.ToLower().Contains(filterEmail.ToLower())).ToList();
+            if (!string.IsNullOrEmpty(filterDatumRodjenja) && DateTime.TryParse(filterDatumRodjenja, out DateTime datumFilter))
+                sluzbenici = sluzbenici.Where(s => s.DatumRodjenja.Date == datumFilter.Date).ToList();
 
             // sortiranje
             switch (sortBy)
@@ -64,6 +62,7 @@ namespace Autobuski_Prevoznik.Controllers
             ViewBag.FilterPrezime = filterPrezime;
             ViewBag.FilterJmbg = filterJmbg;
             ViewBag.FilterEmail = filterEmail;
+            ViewBag.FilterDatumRodjenja = filterDatumRodjenja;
 
             return View(sluzbenici);
         }

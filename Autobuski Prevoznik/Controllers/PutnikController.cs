@@ -112,7 +112,7 @@ namespace Autobuski_Prevoznik.Controllers
             return RedirectToAction("SveRezervacije");
         }
 
-        public ActionResult SveRezervacije(string filterPolazak = "", string filterDolazak = "", string sortBy = "", string sortOrder = "asc")
+        public ActionResult SveRezervacije(string filterPolazak = "", string filterDolazak = "", string filterDatumPolaska = "", string filterDatumDolaska = "", string sortBy = "", string sortOrder = "asc")
         {
             if (Session["putnik"] == null)
                 return View("~/Views/Shared/Unauthorized.cshtml");
@@ -127,22 +127,31 @@ namespace Autobuski_Prevoznik.Controllers
                                 .Where(r => r.Putnik.KorisnickoIme == putnik.KorisnickoIme)
                                 .ToList();
 
-            // logika za filtriranje
+            // filtriranje rezervacija putnika
             if (!string.IsNullOrEmpty(filterPolazak))
-                rezervacije = rezervacije.Where(r => r.Polazak.MestoPolaska
-                                                    .ToLower().Contains(filterPolazak.ToLower())).ToList();
+                rezervacije = rezervacije.Where(r => r.Polazak.MestoPolaska.ToLower().Contains(filterPolazak.ToLower())).ToList();
 
             if (!string.IsNullOrEmpty(filterDolazak))
-                rezervacije = rezervacije.Where(r => r.Polazak.MestoDolaska
-                                                    .ToLower().Contains(filterDolazak.ToLower())).ToList();
+                rezervacije = rezervacije.Where(r => r.Polazak.MestoDolaska.ToLower().Contains(filterDolazak.ToLower())).ToList();
 
-            // logika za sortiranje
+            if (!string.IsNullOrEmpty(filterDatumPolaska) && DateTime.TryParse(filterDatumPolaska, out DateTime datumPolaska))
+                rezervacije = rezervacije.Where(r => r.Polazak.DatumVremePolaska.Date == datumPolaska.Date).ToList();
+
+            if (!string.IsNullOrEmpty(filterDatumDolaska) && DateTime.TryParse(filterDatumDolaska, out DateTime datumDolaska))
+                rezervacije = rezervacije.Where(r => r.Polazak.OcekivanoDatumVremeDolaska.Date == datumDolaska.Date).ToList();
+
+            // sortiranje
             switch (sortBy)
             {
                 case "polazak":
-                    rezervacije = (sortOrder == "asc") 
+                    rezervacije = (sortOrder == "asc")
                         ? rezervacije.OrderBy(r => r.Polazak.DatumVremePolaska).ToList()
                         : rezervacije.OrderByDescending(r => r.Polazak.DatumVremePolaska).ToList();
+                    break;
+                case "dolazak":
+                    rezervacije = (sortOrder == "asc")
+                        ? rezervacije.OrderBy(r => r.Polazak.OcekivanoDatumVremeDolaska).ToList()
+                        : rezervacije.OrderByDescending(r => r.Polazak.OcekivanoDatumVremeDolaska).ToList();
                     break;
                 case "mestoPolaska":
                     rezervacije = (sortOrder == "asc")
@@ -156,9 +165,10 @@ namespace Autobuski_Prevoznik.Controllers
                     break;
             }
 
-            // saljemo filtrirano/sortirano viewu
             ViewBag.FilterPolazak = filterPolazak;
             ViewBag.FilterDolazak = filterDolazak;
+            ViewBag.FilterDatumPolaska = filterDatumPolaska;
+            ViewBag.FilterDatumDolaska = filterDatumDolaska;
             ViewBag.SortBy = sortBy;
             ViewBag.SortOrder = sortOrder;
 

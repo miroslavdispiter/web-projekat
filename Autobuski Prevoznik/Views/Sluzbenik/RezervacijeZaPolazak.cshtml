@@ -18,7 +18,6 @@
             }
             else
             {
-                <!-- TABELA -->
                 <table class="table table-striped table-hover align-middle">
                     <thead class="table-primary">
                         <tr>
@@ -80,6 +79,12 @@
 
                     <input type="text" name="filterPrezime" value="@Request["filterPrezime"]"
                            placeholder="Prezime" class="form-control" style="width: 200px;" />
+
+                    <select name="filterStatus" class="form-control" style="width:200px;">
+                        <option value="">-- Svi statusi --</option>
+                        <option value="Aktivna" @(ViewBag.FilterStatus == "Aktivna" ? "selected" : "")>Aktivna</option>
+                        <option value="Otkazana" @(ViewBag.FilterStatus == "Otkazana" ? "selected" : "")>Otkazana</option>
+                    </select>
 
                     <button type="submit" class="btn btn-primary btn-form" style="width: 200px;">
                         Filtriraj

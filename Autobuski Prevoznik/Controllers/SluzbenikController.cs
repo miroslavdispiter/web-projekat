@@ -20,8 +20,7 @@ namespace Autobuski_Prevoznik.Controllers
             return View(polasci);
         }
 
-        public ActionResult RezervacijeZaPolazak(string polazakId, string filterJmbg = "", string filterIme = "",
-                                         string filterPrezime = "", string sortBy = "", string sortOrder = "asc")
+        public ActionResult RezervacijeZaPolazak(string polazakId, string filterJmbg = "", string filterIme = "", string filterPrezime = "", string filterStatus = "", string sortBy = "", string sortOrder = "asc")
         {
             if (Session["sluzbenik"] == null)
                 return View("~/Views/Shared/Unauthorized.cshtml");
@@ -33,42 +32,34 @@ namespace Autobuski_Prevoznik.Controllers
             // filtriranje
             if (!string.IsNullOrEmpty(filterJmbg))
                 rezervacije = rezervacije.Where(r => r.Putnik.JMBG.Contains(filterJmbg)).ToList();
-
             if (!string.IsNullOrEmpty(filterIme))
                 rezervacije = rezervacije.Where(r => r.Putnik.Ime.ToLower().Contains(filterIme.ToLower())).ToList();
-
             if (!string.IsNullOrEmpty(filterPrezime))
                 rezervacije = rezervacije.Where(r => r.Putnik.Prezime.ToLower().Contains(filterPrezime.ToLower())).ToList();
+            if (!string.IsNullOrEmpty(filterStatus))
+                rezervacije = rezervacije.Where(r => r.Status.Equals(filterStatus, StringComparison.OrdinalIgnoreCase)).ToList();
 
             // sortiranje
             switch (sortBy)
             {
                 case "jmbg":
-                    rezervacije = (sortOrder == "asc")
-                        ? rezervacije.OrderBy(r => r.Putnik.JMBG).ToList()
-                        : rezervacije.OrderByDescending(r => r.Putnik.JMBG).ToList();
-                    break;
+                    rezervacije = sortOrder == "asc" ? rezervacije.OrderBy(r => r.Putnik.JMBG).ToList()
+                                                              : rezervacije.OrderByDescending(r => r.Putnik.JMBG).ToList(); break;
                 case "ime":
-                    rezervacije = (sortOrder == "asc")
-                        ? rezervacije.OrderBy(r => r.Putnik.Ime).ToList()
-                        : rezervacije.OrderByDescending(r => r.Putnik.Ime).ToList();
-                    break;
+                    rezervacije = sortOrder == "asc" ? rezervacije.OrderBy(r => r.Putnik.Ime).ToList()
+                                                             : rezervacije.OrderByDescending(r => r.Putnik.Ime).ToList(); break;
                 case "prezime":
-                    rezervacije = (sortOrder == "asc")
-                        ? rezervacije.OrderBy(r => r.Putnik.Prezime).ToList()
-                        : rezervacije.OrderByDescending(r => r.Putnik.Prezime).ToList();
-                    break;
+                    rezervacije = sortOrder == "asc" ? rezervacije.OrderBy(r => r.Putnik.Prezime).ToList()
+                                                                 : rezervacije.OrderByDescending(r => r.Putnik.Prezime).ToList(); break;
                 case "status":
-                    rezervacije = (sortOrder == "asc")
-                        ? rezervacije.OrderBy(r => r.Status).ToList()
-                        : rezervacije.OrderByDescending(r => r.Status).ToList();
-                    break;
+                    rezervacije = sortOrder == "asc" ? rezervacije.OrderBy(r => r.Status).ToList()
+                                                               : rezervacije.OrderByDescending(r => r.Status).ToList(); break;
             }
 
             ViewBag.PolazakId = polazakId;
+            ViewBag.FilterStatus = filterStatus;
             ViewBag.SortBy = sortBy;
             ViewBag.SortOrder = sortOrder;
-
             return View(rezervacije);
         }
 
