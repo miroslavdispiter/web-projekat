@@ -12,13 +12,19 @@ namespace Autobuski_Prevoznik.Controllers
         // GET: Putnik
         public ActionResult Index()
         {
-            // prosledjujemo Index viewu listu polaska
+            // autorizacija
+            if (Session["putnik"] == null)
+                return View("~/Views/Shared/Unauthorized.cshtml");
+
             List<Polazak> polasci = (List<Polazak>)HttpContext.Application["polasci"];
             return View(polasci);
         }
 
         public ActionResult Rezervisi(string polazakId)
         {
+            if (Session["putnik"] == null)
+                return View("~/Views/Shared/Unauthorized.cshtml");
+
             Putnik putnik = (Putnik)Session["putnik"];
             if (putnik == null)
             {
@@ -60,6 +66,9 @@ namespace Autobuski_Prevoznik.Controllers
 
         public ActionResult OtkaziRezervaciju(string rezervacijaId)
         {
+            if (Session["putnik"] == null)
+                return View("~/Views/Shared/Unauthorized.cshtml");
+
             Putnik putnik = (Putnik)Session["putnik"];
             if (putnik == null)
             {
@@ -103,8 +112,11 @@ namespace Autobuski_Prevoznik.Controllers
             return RedirectToAction("SveRezervacije");
         }
 
-        public ActionResult SveRezervacije()
+        public ActionResult SveRezervacije(string filterPolazak = "", string filterDolazak = "", string sortBy = "", string sortOrder = "asc")
         {
+            if (Session["putnik"] == null)
+                return View("~/Views/Shared/Unauthorized.cshtml");
+
             Putnik putnik = (Putnik)Session["putnik"];
             if (putnik == null)
             {
@@ -112,8 +124,43 @@ namespace Autobuski_Prevoznik.Controllers
             }
 
             List<Rezervacija> rezervacije = ((List<Rezervacija>)HttpContext.Application["rezervacije"])
-                                            .Where(r => r.Putnik.KorisnickoIme == putnik.KorisnickoIme)
-                                            .ToList();
+                                .Where(r => r.Putnik.KorisnickoIme == putnik.KorisnickoIme)
+                                .ToList();
+
+            // logika za filtriranje
+            if (!string.IsNullOrEmpty(filterPolazak))
+                rezervacije = rezervacije.Where(r => r.Polazak.MestoPolaska
+                                                    .ToLower().Contains(filterPolazak.ToLower())).ToList();
+
+            if (!string.IsNullOrEmpty(filterDolazak))
+                rezervacije = rezervacije.Where(r => r.Polazak.MestoDolaska
+                                                    .ToLower().Contains(filterDolazak.ToLower())).ToList();
+
+            // logika za sortiranje
+            switch (sortBy)
+            {
+                case "polazak":
+                    rezervacije = (sortOrder == "asc") 
+                        ? rezervacije.OrderBy(r => r.Polazak.DatumVremePolaska).ToList()
+                        : rezervacije.OrderByDescending(r => r.Polazak.DatumVremePolaska).ToList();
+                    break;
+                case "mestoPolaska":
+                    rezervacije = (sortOrder == "asc")
+                        ? rezervacije.OrderBy(r => r.Polazak.MestoPolaska).ToList()
+                        : rezervacije.OrderByDescending(r => r.Polazak.MestoPolaska).ToList();
+                    break;
+                case "mestoDolaska":
+                    rezervacije = (sortOrder == "asc")
+                        ? rezervacije.OrderBy(r => r.Polazak.MestoDolaska).ToList()
+                        : rezervacije.OrderByDescending(r => r.Polazak.MestoDolaska).ToList();
+                    break;
+            }
+
+            // saljemo filtrirano/sortirano viewu
+            ViewBag.FilterPolazak = filterPolazak;
+            ViewBag.FilterDolazak = filterDolazak;
+            ViewBag.SortBy = sortBy;
+            ViewBag.SortOrder = sortOrder;
 
             return View(rezervacije);
         }

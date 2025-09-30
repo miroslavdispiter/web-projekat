@@ -10,20 +10,78 @@ namespace Autobuski_Prevoznik.Controllers
     public class AdministratorController : Controller
     {
         // GET: Administrator
-        public ActionResult Index()
+        public ActionResult Index(string filterIme = "", string filterPrezime = "", string filterJmbg = "",
+                          string filterEmail = "", string sortBy = "", string sortOrder = "asc")
         {
+            // autorizacija
+            if (Session["admin"] == null)
+                return View("~/Views/Shared/Unauthorized.cshtml");
+
             List<Sluzbenik> sluzbenici = (List<Sluzbenik>)HttpContext.Application["sluzbenici"];
+
+            // filtriranje
+            if (!string.IsNullOrEmpty(filterIme))
+                sluzbenici = sluzbenici.Where(s => s.Ime.ToLower().Contains(filterIme.ToLower())).ToList();
+
+            if (!string.IsNullOrEmpty(filterPrezime))
+                sluzbenici = sluzbenici.Where(s => s.Prezime.ToLower().Contains(filterPrezime.ToLower())).ToList();
+
+            if (!string.IsNullOrEmpty(filterJmbg))
+                sluzbenici = sluzbenici.Where(s => s.JMBG.Contains(filterJmbg)).ToList();
+
+            if (!string.IsNullOrEmpty(filterEmail))
+                sluzbenici = sluzbenici.Where(s => s.Email.ToLower().Contains(filterEmail.ToLower())).ToList();
+
+            // sortiranje
+            switch (sortBy)
+            {
+                case "ime":
+                    sluzbenici = (sortOrder == "asc") ? sluzbenici.OrderBy(s => s.Ime).ToList()
+                                                      : sluzbenici.OrderByDescending(s => s.Ime).ToList();
+                    break;
+                case "prezime":
+                    sluzbenici = (sortOrder == "asc") ? sluzbenici.OrderBy(s => s.Prezime).ToList()
+                                                      : sluzbenici.OrderByDescending(s => s.Prezime).ToList();
+                    break;
+                case "jmbg":
+                    sluzbenici = (sortOrder == "asc") ? sluzbenici.OrderBy(s => s.JMBG).ToList()
+                                                      : sluzbenici.OrderByDescending(s => s.JMBG).ToList();
+                    break;
+                case "datum":
+                    sluzbenici = (sortOrder == "asc") ? sluzbenici.OrderBy(s => s.DatumRodjenja).ToList()
+                                                      : sluzbenici.OrderByDescending(s => s.DatumRodjenja).ToList();
+                    break;
+                case "email":
+                    sluzbenici = (sortOrder == "asc") ? sluzbenici.OrderBy(s => s.Email).ToList()
+                                                      : sluzbenici.OrderByDescending(s => s.Email).ToList();
+                    break;
+            }
+
+            ViewBag.SortBy = sortBy;
+            ViewBag.SortOrder = sortOrder;
+
+            ViewBag.FilterIme = filterIme;
+            ViewBag.FilterPrezime = filterPrezime;
+            ViewBag.FilterJmbg = filterJmbg;
+            ViewBag.FilterEmail = filterEmail;
+
             return View(sluzbenici);
         }
 
         public ActionResult KreirajSluzbenika()
         {
+            if (Session["admin"] == null)
+                return View("~/Views/Shared/Unauthorized.cshtml");
+
             return View();
         }
 
         [HttpPost]
         public ActionResult KreirajSluzbenika(string korisnickoIme, string sifra, string jmbg, string ime, string prezime, string datumRodjenja, string email)
         {
+            if (Session["admin"] == null)
+                return View("~/Views/Shared/Unauthorized.cshtml");
+
             List<Sluzbenik> sluzbenici = (List<Sluzbenik>)HttpContext.Application["sluzbenici"];
 
             // korisnicko ime, adresa, email, jmbg - jedinstveni
@@ -61,6 +119,9 @@ namespace Autobuski_Prevoznik.Controllers
 
         public ActionResult AzurirajSluzbenika(string korisnickoIme)
         {
+            if (Session["admin"] == null)
+                return View("~/Views/Shared/Unauthorized.cshtml");
+
             List<Sluzbenik> sluzbenici = (List<Sluzbenik>)HttpContext.Application["sluzbenici"];
             Sluzbenik sluzbenik = sluzbenici.FirstOrDefault(s => s.KorisnickoIme == korisnickoIme);
 
@@ -76,6 +137,9 @@ namespace Autobuski_Prevoznik.Controllers
         [HttpPost]
         public ActionResult AzurirajSluzbenika(string korisnickoIme, string sifra, string ime, string prezime, string datumRodjenja, string email)
         {
+            if (Session["admin"] == null)
+                return View("~/Views/Shared/Unauthorized.cshtml");
+
             List<Sluzbenik> sluzbenici = (List<Sluzbenik>)HttpContext.Application["sluzbenici"];
             Sluzbenik sluzbenik = sluzbenici.FirstOrDefault(s => s.KorisnickoIme == korisnickoIme);
 
@@ -107,6 +171,9 @@ namespace Autobuski_Prevoznik.Controllers
 
         public ActionResult BlokirajSluzbenika(string korisnickoIme)
         {
+            if (Session["admin"] == null)
+                return View("~/Views/Shared/Unauthorized.cshtml");
+
             List<Sluzbenik> sluzbenici = (List<Sluzbenik>)HttpContext.Application["sluzbenici"];
             Sluzbenik sluzbenik = sluzbenici.FirstOrDefault(s => s.KorisnickoIme == korisnickoIme);
 

@@ -150,6 +150,7 @@
     <Content Include="Views\Administrator\KreirajSluzbenika.cshtml" />
     <Content Include="Views\Administrator\AzurirajSluzbenika.cshtml" />
     <Content Include="Scripts\jquery-1.9.1.min.map" />
+    <Content Include="Views\Shared\Unauthorized.cshtml" />
     <None Include="Web.Debug.config">
       <DependentUpon>Web.config</DependentUpon>
     </None>

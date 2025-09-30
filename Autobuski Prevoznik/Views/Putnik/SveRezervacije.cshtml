@@ -23,13 +23,21 @@
             }
             else
             {
+                <!-- TABELA -->
                 <table class="table table-striped table-hover align-middle">
                     <thead class="table-primary">
                         <tr>
                             <th>ID</th>
-                            <th>Polazak</th>
+                            <th>
+                                @Html.ActionLink("Polazak", "SveRezervacije", new { sortBy = "polazak", sortOrder = ViewBag.SortOrder == "asc" ? "desc" : "asc", filterPolazak = ViewBag.FilterPolazak, filterDolazak = ViewBag.FilterDolazak })
+                            </th>
                             <th>Dolazak</th>
-                            <th>Ruta</th>
+                            <th>
+                                @Html.ActionLink("Mesto polaska", "SveRezervacije", new { sortBy = "mestoPolaska", sortOrder = ViewBag.SortOrder == "asc" ? "desc" : "asc", filterPolazak = ViewBag.FilterPolazak, filterDolazak = ViewBag.FilterDolazak })
+                            </th>
+                            <th>
+                                @Html.ActionLink("Mesto dolaska", "SveRezervacije", new { sortBy = "mestoDolaska", sortOrder = ViewBag.SortOrder == "asc" ? "desc" : "asc", filterPolazak = ViewBag.FilterPolazak, filterDolazak = ViewBag.FilterDolazak })
+                            </th>
                             <th>Status</th>
                             <th>Otkazivanje</th>
                         </tr>
@@ -42,7 +50,8 @@
                                 <td>@r.Id</td>
                                 <td>@r.Polazak.DatumVremePolaska.ToString("dd.MM.yyyy HH:mm")</td>
                                 <td>@r.Polazak.OcekivanoDatumVremeDolaska.ToString("dd.MM.yyyy HH:mm")</td>
-                                <td>@r.Polazak.MestoPolaska → @r.Polazak.MestoDolaska</td>
+                                <td>@r.Polazak.MestoPolaska</td>
+                                <td>@r.Polazak.MestoDolaska</td>
                                 <td>
                                     @if (r.Status == "Aktivna" && r.Polazak.DatumVremePolaska <= DateTime.Now)
                                     {
@@ -86,6 +95,19 @@
                         }
                     </tbody>
                 </table>
+
+                <!-- FILTER FORMA -->
+                <form method="get" class="d-flex flex-wrap gap-2 mb-3" style="max-width: 800px; margin-left: 450px;">
+                    <input type="text" name="filterPolazak" value="@ViewBag.FilterPolazak"
+                           placeholder="Mesto polaska" class="form-control" style="width: 200px;" />
+
+                    <input type="text" name="filterDolazak" value="@ViewBag.FilterDolazak"
+                           placeholder="Mesto dolaska" class="form-control" style="width: 200px;" />
+
+                    <button type="submit" class="btn btn-primary btn-form" style="width: 200px;">
+                        Filtriraj
+                    </button>
+                </form>
             }
 
             <div class="mt-3">

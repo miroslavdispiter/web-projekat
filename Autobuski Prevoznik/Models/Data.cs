@@ -33,7 +33,6 @@ namespace Autobuski_Prevoznik.Models
                     putnici.Add(p);
                 }
             }
-
             return putnici;
         }
 

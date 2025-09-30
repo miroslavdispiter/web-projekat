@@ -12,30 +12,80 @@ namespace Autobuski_Prevoznik.Controllers
         // GET: Sluzbenik
         public ActionResult Index()
         {
+            // autorizacijaa
+            if (Session["sluzbenik"] == null)
+                return View("~/Views/Shared/Unauthorized.cshtml");
+
             List<Polazak> polasci = (List<Polazak>)HttpContext.Application["polasci"];
             return View(polasci);
         }
 
-        public ActionResult RezervacijeZaPolazak(string polazakId)
+        public ActionResult RezervacijeZaPolazak(string polazakId, string filterJmbg = "", string filterIme = "",
+                                         string filterPrezime = "", string sortBy = "", string sortOrder = "asc")
         {
-            List<Rezervacija> rezervacije = (List<Rezervacija>)HttpContext.Application["rezervacije"];
+            if (Session["sluzbenik"] == null)
+                return View("~/Views/Shared/Unauthorized.cshtml");
 
-            var aktivne = rezervacije
-                          .Where(r => r.Polazak.Id == polazakId && r.Status == "Aktivna")
-                          .ToList();
+            List<Rezervacija> rezervacije = ((List<Rezervacija>)HttpContext.Application["rezervacije"])
+                                .Where(r => r.Polazak.Id == polazakId)
+                                .ToList();
+
+            // filtriranje
+            if (!string.IsNullOrEmpty(filterJmbg))
+                rezervacije = rezervacije.Where(r => r.Putnik.JMBG.Contains(filterJmbg)).ToList();
+
+            if (!string.IsNullOrEmpty(filterIme))
+                rezervacije = rezervacije.Where(r => r.Putnik.Ime.ToLower().Contains(filterIme.ToLower())).ToList();
+
+            if (!string.IsNullOrEmpty(filterPrezime))
+                rezervacije = rezervacije.Where(r => r.Putnik.Prezime.ToLower().Contains(filterPrezime.ToLower())).ToList();
+
+            // sortiranje
+            switch (sortBy)
+            {
+                case "jmbg":
+                    rezervacije = (sortOrder == "asc")
+                        ? rezervacije.OrderBy(r => r.Putnik.JMBG).ToList()
+                        : rezervacije.OrderByDescending(r => r.Putnik.JMBG).ToList();
+                    break;
+                case "ime":
+                    rezervacije = (sortOrder == "asc")
+                        ? rezervacije.OrderBy(r => r.Putnik.Ime).ToList()
+                        : rezervacije.OrderByDescending(r => r.Putnik.Ime).ToList();
+                    break;
+                case "prezime":
+                    rezervacije = (sortOrder == "asc")
+                        ? rezervacije.OrderBy(r => r.Putnik.Prezime).ToList()
+                        : rezervacije.OrderByDescending(r => r.Putnik.Prezime).ToList();
+                    break;
+                case "status":
+                    rezervacije = (sortOrder == "asc")
+                        ? rezervacije.OrderBy(r => r.Status).ToList()
+                        : rezervacije.OrderByDescending(r => r.Status).ToList();
+                    break;
+            }
 
             ViewBag.PolazakId = polazakId;
-            return View(aktivne);
+            ViewBag.SortBy = sortBy;
+            ViewBag.SortOrder = sortOrder;
+
+            return View(rezervacije);
         }
 
         public ActionResult KreirajPolazak()
         {
+            if (Session["sluzbenik"] == null)
+                return View("~/Views/Shared/Unauthorized.cshtml");
+
             return View();
         }
 
         [HttpPost]
         public ActionResult KreirajPolazak(string datumPolaska, string datumDolaska, string mestoPolaska, string mestoDolaska, int brojMesta)
         {
+            if (Session["sluzbenik"] == null)
+                return View("~/Views/Shared/Unauthorized.cshtml");
+
             List<Polazak> polasci = (List<Polazak>)HttpContext.Application["polasci"];
 
             Polazak novi = new Polazak("",
@@ -56,6 +106,9 @@ namespace Autobuski_Prevoznik.Controllers
 
         public ActionResult ObrisiPolazak(string polazakId)
         {
+            if (Session["sluzbenik"] == null)
+                return View("~/Views/Shared/Unauthorized.cshtml");
+
             List<Polazak> polasci = (List<Polazak>)HttpContext.Application["polasci"];
             List<Rezervacija> rezervacije = (List<Rezervacija>)HttpContext.Application["rezervacije"];
 
