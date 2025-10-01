@@ -144,23 +144,19 @@ namespace Autobuski_Prevoznik.Controllers
             switch (sortBy)
             {
                 case "polazak":
-                    rezervacije = (sortOrder == "asc")
-                        ? rezervacije.OrderBy(r => r.Polazak.DatumVremePolaska).ToList()
+                    rezervacije = (sortOrder == "asc") ? rezervacije.OrderBy(r => r.Polazak.DatumVremePolaska).ToList()
                         : rezervacije.OrderByDescending(r => r.Polazak.DatumVremePolaska).ToList();
                     break;
                 case "dolazak":
-                    rezervacije = (sortOrder == "asc")
-                        ? rezervacije.OrderBy(r => r.Polazak.OcekivanoDatumVremeDolaska).ToList()
+                    rezervacije = (sortOrder == "asc") ? rezervacije.OrderBy(r => r.Polazak.OcekivanoDatumVremeDolaska).ToList()
                         : rezervacije.OrderByDescending(r => r.Polazak.OcekivanoDatumVremeDolaska).ToList();
                     break;
                 case "mestoPolaska":
-                    rezervacije = (sortOrder == "asc")
-                        ? rezervacije.OrderBy(r => r.Polazak.MestoPolaska).ToList()
+                    rezervacije = (sortOrder == "asc") ? rezervacije.OrderBy(r => r.Polazak.MestoPolaska).ToList()
                         : rezervacije.OrderByDescending(r => r.Polazak.MestoPolaska).ToList();
                     break;
                 case "mestoDolaska":
-                    rezervacije = (sortOrder == "asc")
-                        ? rezervacije.OrderBy(r => r.Polazak.MestoDolaska).ToList()
+                    rezervacije = (sortOrder == "asc") ? rezervacije.OrderBy(r => r.Polazak.MestoDolaska).ToList()
                         : rezervacije.OrderByDescending(r => r.Polazak.MestoDolaska).ToList();
                     break;
             }

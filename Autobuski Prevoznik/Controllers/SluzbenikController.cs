@@ -44,16 +44,20 @@ namespace Autobuski_Prevoznik.Controllers
             {
                 case "jmbg":
                     rezervacije = sortOrder == "asc" ? rezervacije.OrderBy(r => r.Putnik.JMBG).ToList()
-                                                              : rezervacije.OrderByDescending(r => r.Putnik.JMBG).ToList(); break;
+                                                              : rezervacije.OrderByDescending(r => r.Putnik.JMBG).ToList(); 
+                    break;
                 case "ime":
                     rezervacije = sortOrder == "asc" ? rezervacije.OrderBy(r => r.Putnik.Ime).ToList()
-                                                             : rezervacije.OrderByDescending(r => r.Putnik.Ime).ToList(); break;
+                                                             : rezervacije.OrderByDescending(r => r.Putnik.Ime).ToList(); 
+                    break;
                 case "prezime":
                     rezervacije = sortOrder == "asc" ? rezervacije.OrderBy(r => r.Putnik.Prezime).ToList()
-                                                                 : rezervacije.OrderByDescending(r => r.Putnik.Prezime).ToList(); break;
+                                                                 : rezervacije.OrderByDescending(r => r.Putnik.Prezime).ToList(); 
+                    break;
                 case "status":
                     rezervacije = sortOrder == "asc" ? rezervacije.OrderBy(r => r.Status).ToList()
-                                                               : rezervacije.OrderByDescending(r => r.Status).ToList(); break;
+                                                               : rezervacije.OrderByDescending(r => r.Status).ToList(); 
+                    break;
             }
 
             ViewBag.PolazakId = polazakId;

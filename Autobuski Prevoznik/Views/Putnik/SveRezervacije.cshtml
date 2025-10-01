@@ -28,14 +28,25 @@
                         <tr>
                             <th>ID</th>
                             <th>
-                                @Html.ActionLink("Polazak", "SveRezervacije", new { sortBy = "polazak", sortOrder = ViewBag.SortOrder == "asc" ? "desc" : "asc", filterPolazak = ViewBag.FilterPolazak, filterDolazak = ViewBag.FilterDolazak })
+                                @Html.ActionLink("Polazak", "SveRezervacije", new { sortBy = "polazak", sortOrder = ViewBag.SortOrder == "asc" ? "desc" : "asc", 
+                                                                                    filterPolazak = ViewBag.FilterPolazak, 
+                                                                                    filterDolazak = ViewBag.FilterDolazak })
                             </th>
-                            <th>@Html.ActionLink("Dolazak", "SveRezervacije", new { sortBy = "dolazak", sortOrder = ViewBag.SortOrder == "asc" ? "desc" : "asc", filterPolazak = ViewBag.FilterPolazak, filterDolazak = ViewBag.FilterDolazak, filterDatumPolaska = ViewBag.FilterDatumPolaska, filterDatumDolaska = ViewBag.FilterDatumDolaska })</th>
-                            <th>
-                                @Html.ActionLink("Mesto polaska", "SveRezervacije", new { sortBy = "mestoPolaska", sortOrder = ViewBag.SortOrder == "asc" ? "desc" : "asc", filterPolazak = ViewBag.FilterPolazak, filterDolazak = ViewBag.FilterDolazak })
+                            <th>@Html.ActionLink("Dolazak", "SveRezervacije", new { sortBy = "dolazak", sortOrder = ViewBag.SortOrder == "asc" ? "desc" : "asc", 
+                                                                                    filterPolazak = ViewBag.FilterPolazak, 
+                                                                                    filterDolazak = ViewBag.FilterDolazak, 
+                                                                                    filterDatumPolaska = ViewBag.FilterDatumPolaska, 
+                                                                                    filterDatumDolaska = ViewBag.FilterDatumDolaska })
                             </th>
                             <th>
-                                @Html.ActionLink("Mesto dolaska", "SveRezervacije", new { sortBy = "mestoDolaska", sortOrder = ViewBag.SortOrder == "asc" ? "desc" : "asc", filterPolazak = ViewBag.FilterPolazak, filterDolazak = ViewBag.FilterDolazak })
+                                @Html.ActionLink("Mesto polaska", "SveRezervacije", new { sortBy = "mestoPolaska", sortOrder = ViewBag.SortOrder == "asc" ? "desc" : "asc", 
+                                                                                    filterPolazak = ViewBag.FilterPolazak, 
+                                                                                    filterDolazak = ViewBag.FilterDolazak })
+                            </th>
+                            <th>
+                                @Html.ActionLink("Mesto dolaska", "SveRezervacije", new { sortBy = "mestoDolaska", sortOrder = ViewBag.SortOrder == "asc" ? "desc" : "asc", 
+                                                                                   filterPolazak = ViewBag.FilterPolazak, 
+                                                                                   filterDolazak = ViewBag.FilterDolazak })
                             </th>
                             <th>Status</th>
                             <th>Otkazivanje</th>
