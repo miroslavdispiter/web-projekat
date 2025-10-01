@@ -41,6 +41,14 @@ namespace Autobuski_Prevoznik.Controllers
                 return RedirectToAction("Index");
             }
 
+            bool vecImaRez = rezervacije.Any(r => r.Putnik.KorisnickoIme == putnik.KorisnickoIme && r.Polazak.Id == polazak.Id && r.Status == "Aktivna");
+
+            if (vecImaRez)
+            {
+                TempData["Message"] = "Već imate rezervisano mesto za ovaj polazak. Dozvoljena je samo jedna rezervacija.";
+                return RedirectToAction("Index");
+            }
+
             if (polazak.BrojMesta <= 0)
             {
                 TempData["Message"] = "Nema slobodnih mesta za izabrani polazak.";
