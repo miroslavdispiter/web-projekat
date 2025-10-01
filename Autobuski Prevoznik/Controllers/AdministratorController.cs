@@ -106,6 +106,12 @@ namespace Autobuski_Prevoznik.Controllers
                 return View();
             }
 
+            if (!DateTime.TryParseExact(datumRodjenja, "dd/MM/yyyy", System.Globalization.CultureInfo.InvariantCulture, System.Globalization.DateTimeStyles.None, out DateTime parsedRodjenje))
+            {
+                ViewBag.Message = "Datum rođenja nije ispravan (koristi dd/MM/yyyy).";
+                return View();
+            }
+
             Sluzbenik noviSluzbenik = new Sluzbenik(korisnickoIme, sifra, jmbg, ime, prezime, DateTime.ParseExact(datumRodjenja, "dd/MM/yyyy", null), email);
 
             sluzbenici.Add(noviSluzbenik);
@@ -152,6 +158,12 @@ namespace Autobuski_Prevoznik.Controllers
             if (sluzbenici.Any(s => s.Email == email && s.KorisnickoIme != korisnickoIme))
             {
                 ViewBag.Message = "Email je vec zauzet.";
+                return View(sluzbenik);
+            }
+
+            if (!DateTime.TryParseExact(datumRodjenja, "dd/MM/yyyy", System.Globalization.CultureInfo.InvariantCulture, System.Globalization.DateTimeStyles.None, out DateTime parsedRodjenje))
+            {
+                ViewBag.Message = "Datum rođenja nije ispravan (koristi dd/MM/yyyy).";
                 return View(sluzbenik);
             }
 

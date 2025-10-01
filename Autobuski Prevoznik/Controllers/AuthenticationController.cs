@@ -41,6 +41,13 @@ namespace Autobuski_Prevoznik.Controllers
                 return View();
             }
 
+            // validacija formata datuma
+            if (!DateTime.TryParseExact(datumRodjenja, "dd/MM/yyyy", System.Globalization.CultureInfo.InvariantCulture, System.Globalization.DateTimeStyles.None, out DateTime parsedDatumRodjenja))
+            {
+                ViewBag.Message = "Datum rođenja nije u ispravnom formatu (koristite dd/MM/yyyy).";
+                return View();
+            }
+
             // ako je prosla validacija, kreiranje novog putnika
             Putnik registrovanPutnik = new Putnik(korisnickoIme, sifra, jmbg, ime, prezime, DateTime.ParseExact(datumRodjenja, "dd/MM/yyyy", null), email, brojPasosa);
             

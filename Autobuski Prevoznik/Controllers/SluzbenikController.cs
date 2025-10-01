@@ -81,6 +81,26 @@ namespace Autobuski_Prevoznik.Controllers
             if (Session["sluzbenik"] == null)
                 return View("~/Views/Shared/Unauthorized.cshtml");
 
+            // Validacija datuma polaska
+            if (!DateTime.TryParseExact(datumPolaska, "dd/MM/yyyy HH:mm", System.Globalization.CultureInfo.InvariantCulture, System.Globalization.DateTimeStyles.None, out DateTime parsedDatumPolaska))
+            {
+                ViewBag.Message = "Datum polaska mora biti u formatu: dd/MM/yyyy HH:mm";
+                return View();
+            }
+
+            if (!DateTime.TryParseExact(datumDolaska, "dd/MM/yyyy HH:mm", System.Globalization.CultureInfo.InvariantCulture, System.Globalization.DateTimeStyles.None, out DateTime parsedDatumDolaska))
+            {
+                ViewBag.Message = "Datum dolaska mora biti u formatu: dd/MM/yyyy HH:mm";
+                return View();
+            }
+
+            // dodatno
+            if (parsedDatumDolaska <= parsedDatumPolaska)
+            {
+                ViewBag.Message = "Datum dolaska mora biti posle datuma polaska.";
+                return View();
+            }
+
             List<Polazak> polasci = (List<Polazak>)HttpContext.Application["polasci"];
 
             Polazak novi = new Polazak("",
